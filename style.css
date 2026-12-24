@@ -1,0 +1,156 @@
+/* Change these to restyle the whole site. */
+:root {
+  --paper: #ffffff;
+  --ink: #14181a;
+  --quiet: #586266;
+  --line: #d5dadc;
+  --theater: #101416;       /* the dark top of each page */
+  --theater-quiet: #a9b3b7;
+  --subtitle: #ffe066;
+  --sans: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  --serif: Charter, "Iowan Old Style", Cambria, Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+
+a { color: inherit; text-underline-offset: 0.25em; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+h1, h2, h3, p { margin: 0; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+.dark { background: var(--theater); color: #fff; }
+.dark .details { color: var(--theater-quiet); }
+
+/* Masthead */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+.site-name {
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.site-name a { text-decoration: none; }
+
+nav { display: flex; gap: 24px; }
+nav a { text-decoration: none; }
+nav a:hover, nav a[aria-current] { text-decoration: underline; }
+
+/* The frame: cinema widescreen, 2.39 to 1 */
+.frame {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  aspect-ratio: 2.39 / 1;
+  padding: 5%;
+}
+.subtitle {
+  max-width: 32ch;
+  color: var(--subtitle);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+#lead-review .subtitle, #review-top .subtitle { font-size: clamp(1.0625rem, 2.6vw, 1.625rem); }
+
+.stars { font-size: 1.25rem; line-height: 1.4; letter-spacing: 0.06em; }
+.dark .stars { color: var(--subtitle); }
+.details { color: var(--quiet); }
+
+/* Lead review */
+#lead-review { padding-bottom: 56px; }
+#review-top { padding-bottom: 32px; }
+.lead {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 32px;
+  align-items: end;
+  text-decoration: none;
+}
+.lead h2 {
+  margin-bottom: 8px;
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.lead .stars { margin-bottom: 8px; }
+.read-more { margin-top: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* More reviews */
+main { padding-top: 48px; padding-bottom: 80px; }
+.section-title { margin-bottom: 24px; font-size: 1.25rem; }
+.review-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 40px 28px;
+}
+.review-card { text-decoration: none; }
+.review-card h3 { margin-top: 16px; font-family: var(--serif); font-size: 1.5rem; line-height: 1.2; }
+.lead:hover h2, .review-card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* Review and about pages */
+.page-title {
+  margin-bottom: 12px;
+  font-family: var(--serif);
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.review-body {
+  max-width: 62ch;
+  margin: 32px 0 48px;
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.65;
+}
+.review-body p + p { margin-top: 1.1em; }
+
+.verdict {
+  max-width: 640px;
+  padding: 28px;
+  background: var(--theater);
+  color: #fff;
+}
+.verdict h2 { font-family: var(--serif); font-size: 1.5rem; }
+.verdict .stars { margin: 4px 0 12px; color: var(--subtitle); }
+
+.scale { display: grid; grid-template-columns: max-content 1fr; gap: 12px 24px; margin: 0; }
+.scale dd { margin: 0; }
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-top: 24px;
+  padding-bottom: 40px;
+  color: var(--quiet);
+}
+
+@media (max-width: 760px) {
+  .lead { grid-template-columns: 1fr; gap: 20px; }
+}

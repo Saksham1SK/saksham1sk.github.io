@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saksham Reviews | Film criticism</title>
+  <meta name="description" content="Film reviews and criticism by Saksham.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dark">
+    <header class="masthead wrap">
+      <h1 class="site-name"><a href="index.html">Saksham Reviews</a></h1>
+      <nav>
+        <a href="index.html" aria-current="page">Reviews</a>
+        <a href="about.html">About</a>
+        <a href="https://skreviews.substack.com">Subscribe</a>
+      </nav>
+    </header>
+
+    <!-- script.js puts the first review in reviews.js here -->
+    <section id="lead-review" class="wrap" aria-label="Latest review"></section>
+  </div>
+
+  <main class="wrap">
+    <h2 class="section-title">More reviews</h2>
+    <!-- script.js puts the rest of the reviews here -->
+    <div id="review-list" class="review-list"></div>
+  </main>
+
+  <footer class="wrap">
+    <p>Saksham Reviews. Film criticism by Saksham.</p>
+    <a href="https://skreviews.substack.com">Get new reviews by email</a>
+  </footer>
+
+  <script src="reviews.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
